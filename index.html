@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Sushi Kumar | Portfolio — Projects & Analytics</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fefaf5;
+            color: #1e293b;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0e6db;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f97316;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border-bottom: 1px solid #ffe6d5;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.9rem 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #f97316, #dc2626);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #334155;
+            transition: 0.25s;
+            font-size: 0.98rem;
+        }
+        .nav-links a:hover {
+            color: #f97316;
+        }
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.6rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #f97316;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f97316;
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(249,115,22,0.25);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #ea580c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 22px rgba(249,115,22,0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #f97316;
+            color: #f97316;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #f97316;
+            color: white;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 3.5rem 0 2.5rem;
+            background: linear-gradient(125deg, #ffffff 0%, #fff5ea 100%);
+        }
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2.5rem;
+        }
+        .hero-text {
+            flex: 1.2;
+        }
+        .hero-text .badge {
+            background: #f97316;
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .hero-text h1 {
+            font-size: 3.3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.6rem;
+            background: linear-gradient(135deg, #1e293b, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-text p {
+            font-size: 1rem;
+            color: #475569;
+            margin: 1rem 0 1.3rem;
+        }
+        .contact-info-hero {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0;
+        }
+        .contact-info-hero span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            background: #fff4ec;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+        }
+        .hero-photo {
+            flex: 0.7;
+            text-align: center;
+        }
+        .photo-frame {
+            background: linear-gradient(145deg, #f97316, #facc15);
+            padding: 6px;
+            border-radius: 48% 52% 44% 56% / 42% 40% 60% 58%;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+        }
+        .profile-img {
+            width: 100%;
+            max-width: 240px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 44% 56% 48% 52% / 48% 42% 58% 52%;
+            display: block;
+            margin: 0 auto;
+            border: 3px solid white;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 65px;
+            height: 4px;
+            background: #f97316;
+            border-radius: 4px;
+        }
+
+        /* Projects grid extended */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .project-card {
+            background: white;
+            border-radius: 30px;
+            padding: 1.8rem;
+            transition: 0.3s;
+            border: 1px solid #ffe6d5;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+        }
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: #f97316;
+            box-shadow: 0 20px 28px -12px rgba(249,115,22,0.2);
+        }
+        .project-icon {
+            font-size: 2.4rem;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .project-desc {
+            color: #475569;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        .project-link {
+            color: #f97316;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .skill-tags span {
+            background: #fff7ed;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #c2410c;
+        }
+        .summary-card {
+            background: #fffaf5;
+            padding: 1.5rem;
+            border-radius: 32px;
+            margin: 1rem 0 0.5rem;
+            border-left: 6px solid #f97316;
+        }
+        footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: white;
+                padding: 1rem;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-content {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            .section-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .section-title {
+                text-align: center;
+                display: block;
+            }
+        }
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+        .social-icons a {
+            color: #475569;
+            font-size: 1.4rem;
+            transition: 0.2s;
+        }
+        .social-icons a:hover {
+            color: #f97316;
+        }
+        .tech-used {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container nav-container">
+        <div class="logo">Sushil<span style="color:#f97316;">.</span>Kumar</div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section with Photo -->
+<section id="home" class="hero">
+    <div class="container hero-content">
+        <div class="hero-text" data-aos="fade-right">
+            <div class="badge"><i class="fas fa-laptop-code"></i> Frontend Dev & Data Analyst</div>
+            <h1>Sushil Kumar</h1>
+            <p>Computer Science undergraduate • Frontend Developer & Data Analytics enthusiast. I build interactive web apps, dashboards, and real-world digital solutions. Passionate about code, insights, and user experience.</p>
+            <div class="contact-info-hero">
+                <span><i class="fas fa-map-marker-alt"></i> Rohtas, Bihar</span>
+                <span><i class="fas fa-envelope"></i> sushil05062004@gmail.com</span>
+                <span><i class="fas fa-phone-alt"></i> +91 8539854249</span>
+            </div>
+            <div class="social-icons">
+                <a href="https://github.com/sushilkumar-234" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/sushil-kumar-bba27367" target="_blank"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <div style="margin-top: 1.5rem;">
+                <a href="#projects" class="btn"><i class="fas fa-folder-open"></i> Live Projects</a>
+                <a href="#contact" class="btn btn-outline" style="margin-left: 0.8rem;">Hire Me</a>
+            </div>
+        </div>
+        <div class="hero-photo" data-aos="fade-left">
+            <div class="photo-frame">
+                <img class="profile-img" src=" sushil.jpg" alt="Sushil Kumar">     </div>
+            <div class="img-note" style="font-size:0.7rem; margin-top: 8px; color:#f97316;">Developer & Creator</div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <!-- Professional Summary -->
+    <div data-aos="fade-up">
+        <div class="summary-card">
+            <h3 style="color: #f97316;"><i class="fas fa-user-graduate"></i> Professional Summary</h3>
+            <p>Computer Science undergraduate skilled in Frontend Development and Data Analysis. Knowledge of HTML, CSS, JavaScript, React, Python, SQL, Excel, Power BI. Strong problem-solving ability. I've built 4+ live frontend projects including attendance system, photo gallery, business hub, and electronics service platform. Seeking entry-level IT role.</p>
+        </div>
+    </div>
+
+    <!-- PROJECTS SECTION (INCLUDING ALL 4 LIVE LINKS) -->
+    <section id="projects">
+        <h2 class="section-title" data-aos="fade-up">🚀 Featured Live Projects</h2>
+        <div class="projects-grid" data-aos="fade-up" data-aos-delay="80">
+            <!-- Project 1: Student Attendance -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-clipboard-list"></i></div>
+                <h3>📋 Attendance Portal</h3>
+                <div class="project-desc">Student attendance management system with roll no, register new student, present/absent toggle. Built with HTML, CSS, JavaScript & local state.</div>
+                <div class="tech-used"><span class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>DOM</span></span></div>
+                <a href="https://sushilkumar-234.github.io/Student-attendance/" target="_blank" class="project-link">Live Demo → <i class="fas fa-external-link-alt"></i></a>
+                <div style="margin-top: 8px;"><a href="https://github.com/sushilkumar-234/Student-attendance" target="_blank" style="font-size:0.8rem; color:#f97316;"><i class="fab fa-github"></i> GitHub Repo</a></div>
+            </div>
+            <!-- Project 2: Photo Gallery -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-images"></i></div>
+                <h3>📸 Lumina Gallery</h3>
+                <div class="project-desc">Elegant photo gallery with curated albums: forest, ocean, neon, portraits, cultural tapestry, geometric art. Fully responsive gallery layout.</div>
+                <div class="tech-used"><span class="skill-tags"><span>CSS Grid</span><span>Flexbox</span><span>Responsive</span></span></div>
+                <a href="https://sushilkumar-234.github.io/photo-gallery/" target="_blank" class="project-link">Live Gallery → <i class="fas fa-external-link-alt"></i></a>
+                <div><a href="https://github.com/sushilkumar-234/photo-gallery" target="_blank" style="font-size:0.8rem; color:#f97316;"><i class="fab fa-github"></i> Source</a></div>
+            </div>
+            <!-- Project 3: Preet Enterprises (Tea Cafe + Washing) -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-mug-hot"></i></div>
+                <h3>☕ Preet Enterprises Hub</h3>
+                <div class="project-desc">Dual-service website: Preet Tea Cafe menu & Preet Washing Center packages. Includes combos, location info, and service highlights for local business.</div>
+                <div class="tech-used"><span class="skill-tags"><span>HTML/CSS</span><span>UI/UX</span><span>Local Business</span></span></div>
+                <a href="https://sushilkumar-234.github.io/abcde/" target="_blank" class="project-link">Explore → <i class="fas fa-external-link-alt"></i></a>
+                <div><a href="https://github.com/sushilkumar-234/abcde" target="_blank" style="font-size:0.8rem; color:#f97316;"><i class="fab fa-github"></i> Repo</a></div>
+            </div>
+            <!-- Project 4: S.K. Electronics Repair -->
+            <div class="project-card">
+                <div class="project-icon"><i class="fas fa-microchip"></i></div>
+                <h3>🔧 S.K. Electronics</h3>
+                <div class="project-desc">Professional electronics repair service: motor fan, cooler, mixer, induction, geyser. Request form, service list & contact with warranty.</div>
+                <div class="tech-used"><span class="skill-tags"><span>Forms</span><span>Service Layout</span><span>Responsive</span></span></div>
+                <a href="https://sushilkumar-234.github.io/S.K-Electronics/" target="_blank" class="project-link">Visit Site → <i class="fas fa-external-link-alt"></i></a>
+                <div><a href="https://github.com/sushilkumar-234/S.K-Electronics" target="_blank" style="font-size:0.8rem; color:#f97316;"><i class="fab fa-github"></i> Code</a></div>
+            </div>
+        </div>
+        <div style="margin-top: 1rem; text-align: center;" data-aos="fade-up">
+            <p class="skill-tags" style="justify-content: center;"><span>✨ All projects deployed via GitHub Pages</span><span>⭐ Interactive frontend features</span></p>
+        </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills">
+        <h2 class="section-title" data-aos="fade-up">⚙️ Tech Stack & Skills</h2>
+        <div class="projects-grid" data-aos="fade-up" data-aos-delay="60" style="grid-template-columns: repeat(auto-fill, minmax(260px,1fr));">
+            <div class="project-card"><div style="font-weight:700; color:#f97316;">Languages</div><div class="skill-tags"><span>C/C++</span><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SQL</span><span>Excel</span><span>Power BI</span></div></div>
+            <div class="project-card"><div style="font-weight:700; color:#f97316;">Frontend</div><div class="skill-tags"><span>React.js</span><span>Tailwind CSS</span><span>Bootstrap</span></div></div>
+            <div class="project-card"><div style="font-weight:700; color:#f97316;">Database & Tools</div><div class="skill-tags"><span>MySQL</span><span>MongoDB</span><span>Git/GitHub</span><span>VS Code</span></div></div>
+        </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+        <h2 class="section-title" data-aos="fade-up">📜 Certifications</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;" data-aos="fade-up">
+            <div class="cert-item" style="background:white; border-left:5px solid #f97316; padding:1rem 1.5rem; border-radius:20px;"><i class="fas fa-chart-line"></i> Data Analytics (TATA)</div>
+            <div class="cert-item" style="background:white; border-left:5px solid #f97316; padding:1rem 1.5rem; border-radius:20px;"><i class="fas fa-bullhorn"></i> Data Analytics Job Simulation (DELOITTE)</div>
+            <div class="cert-item" style="background:white; border-left:5px solid #f97316; padding:1rem 1.5rem; border-radius:20px;"><i class="fas fa-globe"></i> Web Development (Skillup, Simplilearn)</div>
+        </div>
+    </section>
+
+    <!-- Education + Extra -->
+    <section id="education">
+        <h2 class="section-title" data-aos="fade-up">🎓 Education & Background</h2>
+        <div data-aos="fade-up">
+            <div class="summary-card" style="background: white;">
+                <div style="display: flex; justify-content: space-between; flex-wrap:wrap;"><strong>B.Tech in Computer Science</strong><span>2023–2027</span></div>
+                <div>Bihar Engineering University, PATNA (Sityog Institute Of Technology, Aurangabad)</div>
+                <hr style="margin:12px 0;">
+                <div><strong>BSEB (Patna) – Intermediate Science</strong> <span style="float:right;">75%</span><br>2019–2021</div>
+                <div style="margin-top: 8px;"><strong>Matriculation (BSEB)</strong> <span style="float:right;">84%</span><br> <span>2018–2019</span></div>
+            </div>
+        </div>
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem;" data-aos="fade-up">
+            <div class="summary-card" style="flex:1;"><i class="fas fa-language"></i> <strong>Languages:</strong> Hindi, English</div>
+            <div class="summary-card" style="flex:1;"><i class="fas fa-heart"></i> <strong>Hobbies:</strong> Learn new skills, Tech exploration, Open source</div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" style="padding: 2rem 0 3rem;">
+        <div style="background: linear-gradient(115deg, #1e293b, #0f172a); border-radius: 48px; padding: 2rem; text-align: center; color:white;" data-aos="zoom-in">
+            <h2 style="color:#facc15;">Let’s Collaborate</h2>
+            <p style="margin: 0.6rem 0 1rem;">Open for frontend dev, data analyst roles, or freelance projects.</p>
+            <div style="display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap;">
+                <span><i class="fas fa-envelope"></i> sushil05062004@gmail.com</span>
+                <span><i class="fas fa-phone"></i> +91 8539854249</span>
+                <span><i class="fab fa-github"></i> github/sushilkumar-234</span>
+            </div>
+            <div style="margin-top: 1.2rem;">
+                <a href="mailto:sushil05062004@gmail.com" class="btn" style="background:#f97316;"><i class="fas fa-paper-plane"></i> Send Message</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>© 2026 Sushi Kumar — Frontend Developer & Data Analyst. All live projects included: Attendance Portal, Lumina Gallery, Preet Enterprises, S.K. Electronics.</p>
+    <p style="margin-top: 0.5rem; font-size:0.75rem;">Built with HTML/CSS/JS, AOS animations, fully responsive. Based on original resume & deployed projects.</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 30 });
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', () => navLinks.classList.toggle('active'));
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if(targetId === "#" || targetId === "") return;
+            const target = document.querySelector(targetId);
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if(navLinks.classList.contains('active')) navLinks.classList.remove('active');
+            }
+        });
+    });
+</script>
+</body>
+</html>
